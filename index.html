@@ -7,6 +7,7 @@
         body {
             margin: 0; padding: 20px; background-color: #1a1a1a; color: #fff;
             font-family: 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; user-select: none;
+            touch-action: manipulation;
         }
         #main-container { width: 900px; background-color: #2a2a2a; border: 4px solid #444; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.7); }
         
@@ -94,6 +95,7 @@
             <button class="game-btn wallet-btn" onclick="selectChapter('japan')">Chapter 1: Japan</button>
             <button class="game-btn wallet-btn" onclick="selectChapter('future')">Chapter 2: Future</button>
             <button class="game-btn wallet-btn" onclick="selectChapter('cosmos')">Chapter 3: Cosmos</button>
+            <button class="game-btn laser-btn" onclick="selectChapter('special')">Event: Special</button>
         </div>
         <h2 id="current-chapter-title">Chapter 1: Japan</h2>
         <div class="stage-list" id="stage-list-container"></div>
@@ -174,12 +176,12 @@
             <div class="hud">
                 <div id="hud-left" style="color:#00ff00;">Wallet Lv.1</div>
                 <div id="hud-center" style="color:#fff;">STAGE</div>
-                <div id="hud-right" style="color:#ffcc00;">0 / 100</div>
+                <div id="hud-right" style="color:#ffcc00;">0 / 500</div>
             </div>
         </div>
         <div id="battle-controls">
             <div class="spawn-group">
-                <button class="game-btn wallet-btn" id="btn-wallet" onclick="upgradeWallet()">Wallet Up<br>Cost: 100</button>
+                <button class="game-btn wallet-btn" id="btn-wallet" onclick="upgradeWallet()">Wallet Up<br>Cost: 120</button>
                 <button class="game-btn laser-btn" id="btn-laser" onclick="fireLaser()" disabled>Cannon<br>Charging</button>
                 <button class="game-btn" id="btn-speed" onclick="toggleSpeed()" style="background:#444;">Speed<br>x1</button>
             </div>
@@ -194,54 +196,63 @@
 const TEAMS = { PLAYER: 0, ENEMY: 1 };
 
 const ALL_PLAYER_UNITS = {
-    cat:    { id:'cat',    name: 'Normal Cat', hp: 110, atk: 12, speed: 1.6, range: 45,  cd: 35,  cost: 50,   width:30, height:30, draw: dCat, desc: '安価で生産できる基本キャラ。とりあえず出しておけば安心。（単体攻撃）' },
-    tank:   { id:'tank',   name: 'Tank Cat',   hp: 450, atk: 6,  speed: 0.9, range: 45,  cd: 60,  cost: 150,  width:35, height:55, draw: dTank, desc: '体力を多く備えた盾用のキャラ。攻撃力はスズメの涙。（単体攻撃）' },
-    axe:    { id:'axe',    name: 'Axe Cat',    hp: 160, atk: 35, speed: 1.9, range: 50,  cd: 45,  cost: 200,  width:32, height:35, draw: dAxe, desc: '赤い敵…はいないが、戦闘向きのキャラ。そこそこの攻撃力。（単体攻撃）' },
-    gross:  { id:'gross',  name: 'Gross Cat',  hp: 250, atk: 75, speed: 1.1, range: 160, cd: 90,  cost: 400,  width:26, height:70, draw: dGross, desc: '遠距離から攻撃できるキモいネコ。単体攻撃だが威力は高い。' },
-    cow:    { id:'cow',    name: 'Cow Cat',    hp: 220, atk: 22, speed: 3.5, range: 45,  cd: 80,  cost: 500,  width:45, height:32, draw: dCow, desc: '俊敏な動きで移動力が高いキャラ。頭突きで敵をなぎ倒す。（単体攻撃）' },
-    bird:   { id:'bird',   name: 'Bird Cat',   hp: 140, atk: 80, speed: 1.4, range: 110, cd: 110, cost: 650,  width:30, height:40, draw: dBird, desc: '体力は少ないが、強烈な範囲攻撃…と言いたいが単体攻撃の鳥。' },
-    titan:  { id:'titan',  name: 'Titan Cat',  hp: 900, atk: 150,speed: 0.8, range: 55,  cd: 180, cost: 1300, width:50, height:75, draw: dTitan, desc: '超絶破壊力と強靭な体力を備えた最高級キャラ。怒ると怖い。（単体攻撃）' }
+    cat:        { id:'cat',        name: 'Normal Cat', hp: 110, atk: 12, speed: 1.6, range: 45,  cd: 35,  cost: 50,   width:30, height:30, areaAttack: false, trait: 'white', draw: dCat, desc: '安価で生産できる基本キャラ。とりあえず出しておけば安心。（単体攻撃）' },
+    tank:       { id:'tank',       name: 'Tank Cat',   hp: 450, atk: 6,  speed: 0.9, range: 45,  cd: 60,  cost: 150,  width:35, height:55, areaAttack: true,  trait: 'white', draw: dTank, desc: '体力を多く備えた盾用のキャラ。攻撃力はスズメの涙。（範囲攻撃）' },
+    axe:        { id:'axe',        name: 'Axe Cat',    hp: 160, atk: 35, speed: 1.9, range: 50,  cd: 45,  cost: 200,  width:32, height:35, areaAttack: false, trait: 'white', draw: dAxe, desc: '赤い敵にめっぽう強い戦闘向きのキャラ。赤い敵に与えるダメージ2倍、受けるダメージ半減。（単体攻撃）' },
+    gross:      { id:'gross',      name: 'Gross Cat',  hp: 250, atk: 75, speed: 1.1, range: 160, cd: 90,  cost: 400,  width:26, height:70, areaAttack: false, trait: 'white', draw: dGross, desc: '遠距離から攻撃できるキモいネコ。単体攻撃だが威力は高い。' },
+    cow:        { id:'cow',        name: 'Cow Cat',    hp: 220, atk: 22, speed: 3.5, range: 45,  cd: 80,  cost: 500,  width:45, height:32, areaAttack: false, trait: 'white', draw: dCow, desc: '俊敏な動きで移動力が高いキャラ。頭突きで敵をなぎ倒す。（単体攻撃）' },
+    bird:       { id:'bird',       name: 'Bird Cat',   hp: 140, atk: 80, speed: 1.4, range: 110, cd: 110, cost: 650,  width:30, height:40, areaAttack: true,  trait: 'white', draw: dBird, desc: '体力は少ないが、強烈な範囲攻撃を放つ鳥。（範囲攻撃）' },
+    titan:      { id:'titan',      name: 'Titan Cat',  hp: 900, atk: 150,speed: 0.8, range: 55,  cd: 180, cost: 1300, width:50, height:75, areaAttack: true,  trait: 'white', draw: dTitan, desc: '超絶破壊力と強靭な体力を備えた最高級キャラ。怒ると怖い。（範囲攻撃）' },
+    crazed_cat: { id:'crazed_cat', name: 'Crazed Cat', hp: 300, atk: 45, speed: 3.5, range: 45,  cd: 20,  cost: 75,   width:30, height:30, areaAttack: false, trait: 'white', draw: dCrazed, desc: '狂乱のネコ降臨をクリアして手に入れた激ヤバなネコ。移動が異常に速い。（単体攻撃）' }
 };
 
 const ENEMY_DATA = {
-    doge:     { name:'Doge',     hp:90,   atk:12,  speed:-1.3, range:45,  cd:50, reward:30,  width:30, height:30, color:'#e6e6e6', type:'normal', draw: eDoge, desc: 'にゃんこ軍団の永遠のライバル。最近ダイエットを始めたらしい。' },
-    snache:   { name:'Snache',   hp:60,   atk:24,  speed:-2.4, range:40,  cd:35, reward:40,  width:45, height:20, color:'#d2b48c', type:'normal', draw: eSnache, desc: '足がないのに素早く動くヘビ。噛まれると痛い。' },
-    baabaa:   { name:'Baabaa',   hp:300,  atk:40,  speed:-1.0, range:60,  cd:65, reward:100, width:40, height:35, color:'#ffffff', type:'normal', draw: eBaabaa, desc: 'モコモコの毛皮で身を守る羊。実は中に人が入っているというウワサ。' },
-    gory:     { name:'Gory',     hp:375,  atk:42,  speed:-1.5, range:50,  cd:55, reward:160, width:48, height:50, color:'#444444', type:'normal', draw: eGory, desc: 'バナナを愛するゴリラ。怒らせると連続パンチが飛んでくる。（ステータス半減弱体化済）' },
-    alien_d:  { name:'A.Doge',   hp:400,  atk:50,  speed:-1.8, range:45,  cd:45, reward:120, width:32, height:32, color:'#00eeee', type:'alien', draw: eDoge, desc: '宇宙からやってきたわんこ。青いお菓子が好き。' },
-    alien_g:  { name:'A.Gory',   hp:1100, atk:95,  speed:-2.0, range:50,  cd:50, reward:350, width:50, height:52, color:'#00bfff', type:'alien', draw: eGory, desc: '宇宙のバナナを求めて地球に飛来したゴリラ。かなり凶暴。（ステータス半減弱体化済）' },
-    cyber_s:  { name:'Cyber.S',  hp:1200, atk:310, speed:-3.5, range:40,  cd:30, reward:280, width:50, height:22, color:'#1e90ff', type:'alien', draw: eSnache, desc: 'サイボーグ化されたヘビ。機械の体で猛スピードで突っ込んでくる。' },
-    star_b:   { name:'Star.B',   hp:3500, atk:400, speed:-1.2, range:70,  cd:60, reward:500, width:45, height:40, color:'#ba55d3', type:'star', draw: eBaabaa, desc: '星の力を手に入れた羊。モコモコ度が宇宙レベルに達している。' },
-    star_g:   { name:'Star.G',   hp:3000, atk:350, speed:-2.2, range:55,  cd:45, reward:800, width:52, height:54, color:'#da70d6', type:'star', draw: eGory, desc: '星間帝国から派遣されたエリートゴリラ。もはやバナナには興味がない。（ステータス半減弱体化済）' },
-    god:      { name:'GOD',      hp:65000,atk:1800,speed:-0.4, range:320, cd:140,reward:3000,width:120,height:180,color:'#ffd700',type:'god',  draw: eGod, desc: '創造主。全てを超越した存在。怒らせると全画面メテオで消し炭にされる。' }
+    doge:        { name:'Doge',        hp:90,    atk:12,  speed:-1.3, range:45,  cd:50, reward:30,  width:30, height:30, color:'#e6e6e6', trait:'white', areaAttack:false, draw: eDoge, desc: 'にゃんこ軍団の永遠のライバル。最近ダイエットを始めたらしい。' },
+    snache:      { name:'Snache',      hp:60,    atk:24,  speed:-2.4, range:40,  cd:35, reward:40,  width:45, height:20, color:'#d2b48c', trait:'white', areaAttack:false, draw: eSnache, desc: '足がないのに素早く動くヘビ。噛まれると痛い。' },
+    pigge:       { name:'Pigge',       hp:400,   atk:35,  speed:-1.2, range:45,  cd:40, reward:70,  width:45, height:40, color:'#ff9999', trait:'red',   areaAttack:false, draw: ePigge, desc: '赤い敵の代表格。体力が高く突破力がある。' },
+    baabaa:      { name:'Baabaa',      hp:300,   atk:40,  speed:-1.0, range:60,  cd:65, reward:100, width:40, height:35, color:'#ffffff', trait:'white', areaAttack:true,  draw: eBaabaa, desc: 'モコモコの毛皮で身を守る羊。実は中に人が入っているというウワサ。' },
+    gory:        { name:'Gory',        hp:375,   atk:42,  speed:-1.5, range:50,  cd:55, reward:160, width:48, height:50, color:'#444444', trait:'white', areaAttack:false, draw: eGory, desc: 'バナナを愛するゴリラ。怒らせると連続パンチが飛んでくる。（ステータス半減弱体化済）' },
+    alien_d:     { name:'A.Doge',      hp:400,   atk:50,  speed:-1.8, range:45,  cd:45, reward:120, width:32, height:32, color:'#00eeee', trait:'alien', areaAttack:false, draw: eDoge, desc: '宇宙からやってきたわんこ。青いお菓子が好き。' },
+    alien_g:     { name:'A.Gory',      hp:1100,  atk:95,  speed:-2.0, range:50,  cd:50, reward:350, width:50, height:52, color:'#00bfff', trait:'alien', areaAttack:false, draw: eGory, desc: '宇宙のバナナを求めて地球に飛来したゴリラ。かなり凶暴。（ステータス半減弱体化済）' },
+    cyber_s:     { name:'Cyber.S',     hp:1200,  atk:310, speed:-3.5, range:40,  cd:30, reward:280, width:50, height:22, color:'#1e90ff', trait:'alien', areaAttack:false, draw: eSnache, desc: 'サイボーグ化されたヘビ。機械の体で猛スピードで突っ込んでくる。' },
+    star_b:      { name:'Star.B',      hp:3500,  atk:400, speed:-1.2, range:70,  cd:60, reward:500, width:45, height:40, color:'#ba55d3', trait:'star',  areaAttack:true,  draw: eBaabaa, desc: '星の力を手に入れた羊。モコモコ度が宇宙レベルに達している。' },
+    star_g:      { name:'Star.G',      hp:3000,  atk:350, speed:-2.2, range:55,  cd:45, reward:800, width:52, height:54, color:'#da70d6', trait:'star',  areaAttack:false, draw: eGory, desc: '星間帝国から派遣されたエリートゴリラ。もはやバナナには興味がない。（ステータス半減弱体化済）' },
+    god:         { name:'GOD',         hp:65000, atk:1800,speed:-0.4, range:320, cd:140,reward:3000,width:120,height:180,color:'#ffd700',trait:'god',   areaAttack:true,  draw: eGod, desc: '創造主。全てを超越した存在。怒らせると全画面メテオで消し炭にされる。' },
+    crazed_boss: { name:'Crazed Cat',  hp:300000,atk:1200,speed:-1.5, range:45,  cd:15, reward:1500,width:40, height:40, color:'#ffffff', trait:'white', areaAttack:true,  draw: eCrazedBoss, desc: '恐るべき力を持つ狂乱のネコ。圧倒的な突破力で迫りくる。' }
 };
 
 const CHAPTERS = {
     japan: {
         title: "Chapter 1: Japan",
         stages: [
-            { id: 'j1', name: 'Nagasaki', baseHp: 1200, enemies: ['doge', 'snache'], spawnInterval: 140, multiplier: 1.0, rewardName: 'Castella' },
-            { id: 'j2', name: 'Fukuoka',  baseHp: 2000, enemies: ['doge', 'snache', 'baabaa'], spawnInterval: 120, multiplier: 1.2, rewardName: 'Mentaiko' },
-            { id: 'j3', name: 'Kyoto',    baseHp: 4000, enemies: ['snache', 'baabaa', 'gory'], spawnInterval: 100, multiplier: 1.5, rewardName: 'Yatsuhashi' },
-            { id: 'j4', name: 'Tokyo',    baseHp: 8000, enemies: ['doge', 'baabaa', 'gory'], spawnInterval: 80,  multiplier: 2.0, rewardName: 'Ningyo-yaki' }
+            { id: 'j1', name: 'Nagasaki', baseHp: 1200, enemies: ['doge', 'snache'], spawnInterval: 140, multiplier: 1.0, rewardName: 'Castella', advice: '【アドバイス】まずは働きネコのレベルを少し上げてから、ネコをたくさん生産しましょう。' },
+            { id: 'j2', name: 'Fukuoka',  baseHp: 2000, enemies: ['doge', 'snache', 'baabaa'], spawnInterval: 120, multiplier: 1.2, rewardName: 'Mentaiko', advice: '【アドバイス】敵が多くなってきました。タンクネコを盾にして、後ろからネコで攻撃しましょう。' },
+            { id: 'j3', name: 'Kyoto',    baseHp: 4000, enemies: ['snache', 'baabaa', 'gory', 'pigge'], spawnInterval: 100, multiplier: 1.5, rewardName: 'Yatsuhashi', advice: '【アドバイス】赤い敵の「ブタヤロウ」にはバトルネコが非常に有効です！' },
+            { id: 'j4', name: 'Tokyo',    baseHp: 8000, enemies: ['doge', 'baabaa', 'gory', 'pigge'], spawnInterval: 80,  multiplier: 2.0, rewardName: 'Ningyo-yaki', advice: '【アドバイス】ゴリラは攻撃力と突破力が高いです。壁キャラをしっかり出し、キモネコなどの遠距離キャラで倒しましょう。' }
         ]
     },
     future: {
         title: "Chapter 2: Future",
         stages: [
-            { id: 'f1', name: 'France',   baseHp: 15000, enemies: ['doge', 'alien_d'], spawnInterval: 120, multiplier: 1.0, rewardName: 'Macaron' },
-            { id: 'f2', name: 'New York', baseHp: 25000, enemies: ['alien_d', 'baabaa', 'cyber_s'], spawnInterval: 100, multiplier: 1.3, rewardName: 'Hot Dog' },
-            { id: 'f3', name: 'Floating Island', baseHp: 40000, enemies: ['cyber_s', 'gory', 'alien_g'], spawnInterval: 90, multiplier: 1.6, rewardName: 'Levitation Stone' },
-            { id: 'f4', name: 'The Moon', baseHp: 70000, enemies: ['alien_d', 'cyber_s', 'alien_g'], spawnInterval: 70, multiplier: 2.2, rewardName: 'Future Energy' }
+            { id: 'f1', name: 'France',   baseHp: 15000, enemies: ['doge', 'alien_d'], spawnInterval: 120, multiplier: 1.0, rewardName: 'Macaron', advice: '【アドバイス】エイリアンが登場！ステータスが高いので、日本編のお宝をコンプリートして挑むのがオススメです。' },
+            { id: 'f2', name: 'New York', baseHp: 25000, enemies: ['alien_d', 'baabaa', 'cyber_s'], spawnInterval: 100, multiplier: 1.3, rewardName: 'Hot Dog', advice: '【アドバイス】サイバーなヘビは移動が速く危険です。拠点に近づかれる前に壁キャラで食い止めましょう。' },
+            { id: 'f3', name: 'Floating Island', baseHp: 40000, enemies: ['cyber_s', 'gory', 'alien_g'], spawnInterval: 90, multiplier: 1.6, rewardName: 'Levitation Stone', advice: '【アドバイス】エイリアンのゴリラは極めて強力です。にゃんこ砲のタイミングを見極めてノックバックさせましょう。' },
+            { id: 'f4', name: 'The Moon', baseHp: 70000, enemies: ['alien_d', 'cyber_s', 'alien_g'], spawnInterval: 70, multiplier: 2.2, rewardName: 'Future Energy', advice: '【アドバイス】敵の猛攻が続きます。金欠にならないよう働きネコのレベルを上げるタイミングが重要です。' }
         ]
     },
     cosmos: {
         title: "Chapter 3: Cosmos",
         stages: [
-            { id: 'c1', name: 'Mars',      baseHp: 90000,  enemies: ['alien_d', 'star_b'], spawnInterval: 110, multiplier: 1.0, rewardName: 'Red Dust' },
-            { id: 'c2', name: 'Jupiter',   baseHp: 140000, enemies: ['cyber_s', 'star_b', 'star_g'], spawnInterval: 90, multiplier: 1.4, rewardName: 'Gas Crystal' },
-            { id: 'c3', name: 'Black Hole',baseHp: 200000, enemies: ['alien_g', 'star_b', 'star_g'], spawnInterval: 80, multiplier: 1.8, rewardName: 'Dark Matter' },
-            { id: 'c4', name: 'Big Bang',  baseHp: 400000, enemies: ['star_b', 'star_g', 'god'], spawnInterval: 120, multiplier: 2.5, rewardName: 'Genesis Relic' }
+            { id: 'c1', name: 'Mars',      baseHp: 90000,  enemies: ['alien_d', 'star_b'], spawnInterval: 110, multiplier: 1.0, rewardName: 'Red Dust', advice: '【アドバイス】スターエイリアンは超ステータスです。お宝の効果（未来編まで）をしっかり集めて挑みましょう。' },
+            { id: 'c2', name: 'Jupiter',   baseHp: 140000, enemies: ['cyber_s', 'star_b', 'star_g'], spawnInterval: 90, multiplier: 1.4, rewardName: 'Gas Crystal', advice: '【アドバイス】星のゴリラは凶悪です。ネコダラボッチなどの体力・攻撃力が高いキャラをぶつけましょう。' },
+            { id: 'c3', name: 'Black Hole',baseHp: 200000, enemies: ['alien_g', 'star_b', 'star_g'], spawnInterval: 80, multiplier: 1.8, rewardName: 'Dark Matter', advice: '【アドバイス】敵の波状攻撃が来ます。生産ラインを止めず、壁キャラとアタッカーをバランス良く出しましょう。' },
+            { id: 'c4', name: 'Big Bang',  baseHp: 400000, enemies: ['star_b', 'star_g', 'god'], spawnInterval: 120, multiplier: 2.5, rewardName: 'Genesis Relic', advice: '【アドバイス】創造主GODは超広範囲の即死級攻撃を放ちます。攻撃後の隙を突いて一気にダメージを与えましょう！' }
+        ]
+    },
+    special: {
+        title: "Event: Special",
+        stages: [
+            { id: 'sp1', name: '狂乱のネコ降臨 (極ムズ)', baseHp: 500000, enemies: ['doge', 'snache', 'pigge', 'gory', 'crazed_boss'], spawnInterval: 40, multiplier: 2.0, rewardName: 'Crazed Soul', advice: '【アドバイス】狂乱のネコは圧倒的な突破力と範囲攻撃を持ちます！安価な壁キャラ（ネコ、タンクネコ）を絶え間なく生産し続け、遠距離からキモネコなどでダメージを与えましょう。' }
         ]
     }
 };
@@ -252,7 +263,7 @@ let SAVED_STATE = {
     equippedUnits: ['cat', 'tank', 'axe', 'gross', 'cow'],
     unlockedUnits: ['cat', 'tank', 'axe', 'gross', 'cow'],
     unitLevels: { cat:1, tank:1, axe:1, gross:1, cow:1, bird:1, titan:1 },
-    baseLevels: { laser:1, money:1, base:1 }, // 拠点強化
+    baseLevels: { laser:1, money:1, base:1 },
     treasures: {},
     xp: 0,
     tickets: 3,
@@ -270,12 +281,12 @@ function loadData() {
         try {
             const parsed = JSON.parse(data);
             Object.keys(parsed).forEach(k => { SAVED_STATE[k] = parsed[k]; });
-            if (!SAVED_STATE.baseLevels) SAVED_STATE.baseLevels = { laser:1, money:1, base:1 }; // 後方互換
+            if (!SAVED_STATE.baseLevels) SAVED_STATE.baseLevels = { laser:1, money:1, base:1 };
         } catch(e) {}
     }
 }
 
-// --- MISSIONS DATA (拡張) ---
+// --- MISSIONS DATA ---
 const MISSIONS = [
     { id: 'm1', desc: '日本編 長崎をクリア', condition: () => SAVED_STATE.clearedStages.includes('j1'), rewardText: '2000 XP', claim: () => { SAVED_STATE.xp += 2000; } },
     { id: 'm2', desc: '日本編 東京をクリア', condition: () => SAVED_STATE.clearedStages.includes('j4'), rewardText: '3 Tickets', claim: () => { SAVED_STATE.tickets += 3; } },
@@ -292,13 +303,13 @@ let GAME_STATE = {
     activeStage: null,
     money: 0,
     walletLevel: 1,
-    maxMoney: 150, // 修正：最初から100円のアップグレードができるように上限を150に
+    maxMoney: 500, // 最初から500円に
     moneyRate: 0.25,
     laserCharge: 0,
     laserMax: 900,
     frame: 0,
     isOver: false,
-    speedUp: false // スピードアップフラグ
+    speedUp: false
 };
 
 let activeUnits = [];
@@ -354,7 +365,7 @@ function renderStageSelect() {
         if(trStatus === 3) { trText = `Treasure: Gold (${stg.rewardName})`; trClass="badge-gold"; }
         const isCleared = SAVED_STATE.clearedStages.includes(stg.id);
         card.innerHTML = `
-            <div class="title">${index + 1}. ${stg.name}</div>
+            <div class="title">${stg.name}</div>
             <div class="info">Base HP: ${stg.baseHp} | Difficulty: x${stg.multiplier.toFixed(1)}</div>
             <div class="info ${trClass}" style="font-weight:bold; margin-top:5px;">${trText}</div>
             ${isCleared ? '<div class="info" style="color:#00ff00; font-weight:bold;">CLEARED</div>' : ''}
@@ -401,7 +412,7 @@ function renderLevelUp() {
     document.getElementById('xp-display').innerText = `XP: ${SAVED_STATE.xp}`;
     const list = document.getElementById('levelup-list');
     list.innerHTML = '';
-    // コスト緩和 (lv * 500)
+    
     SAVED_STATE.unlockedUnits.forEach(uid => {
         const u = ALL_PLAYER_UNITS[uid];
         const lv = SAVED_STATE.unitLevels[uid] || 1;
@@ -473,7 +484,7 @@ function renderGacha() {
 function rollGacha() {
     if (SAVED_STATE.tickets < 1) { alert("Not enough Tickets! (Clear stages to get them)"); return; }
     SAVED_STATE.tickets--;
-    const lockedUnits = Object.keys(ALL_PLAYER_UNITS).filter(u => !SAVED_STATE.unlockedUnits.includes(u));
+    const lockedUnits = Object.keys(ALL_PLAYER_UNITS).filter(u => !SAVED_STATE.unlockedUnits.includes(u) && u !== 'crazed_cat');
     if (lockedUnits.length === 0 || Math.random() < 0.5) {
         const bonusXp = 5000;
         SAVED_STATE.xp += bonusXp;
@@ -561,7 +572,19 @@ function createDictionaryCard(unitObj, dispHp, dispAtk, color) {
     unitObj.draw(ctxCvs, unitObj.width, unitObj.height, color);
     const info = document.createElement('div');
     info.className = 'dict-info';
-    info.innerHTML = `<strong>${unitObj.name}</strong><div class="dict-stats">体力: ${Math.floor(dispHp)} / 攻撃力: ${Math.floor(dispAtk)}</div><div class="dict-desc">${unitObj.desc}</div>`;
+    
+    // エイリアン、赤い敵、白い敵、範囲攻撃などの区分表示
+    let traitHtml = '';
+    if (unitObj.trait) {
+        let tColor = unitObj.trait === 'red' ? '#ff3333' : unitObj.trait === 'alien' ? '#33ccff' : unitObj.trait === 'star' ? '#cc33ff' : '#aaaaaa';
+        let tName = unitObj.trait === 'red' ? '赤い敵' : unitObj.trait === 'alien' ? 'エイリアン' : unitObj.trait === 'star' ? 'スターエイリアン' : unitObj.trait === 'white' ? '白い敵' : unitObj.trait;
+        if (unitObj.team !== TEAMS.PLAYER && unitObj.trait !== 'god') {
+           traitHtml = `<span style="background:${tColor}; color:#000; padding:2px 4px; border-radius:3px; font-size:10px; font-weight:bold;">${tName}</span> `;
+        }
+    }
+    let areaHtml = unitObj.areaAttack ? '<span style="background:#ff9900; color:#000; padding:2px 4px; border-radius:3px; font-size:10px; font-weight:bold;">範囲攻撃</span>' : '<span style="background:#aaa; color:#000; padding:2px 4px; border-radius:3px; font-size:10px; font-weight:bold;">単体攻撃</span>';
+
+    info.innerHTML = `<strong>${unitObj.name}</strong> <div style="margin: 4px 0;">${traitHtml}${areaHtml}</div><div class="dict-stats">体力: ${Math.floor(dispHp)} / 攻撃力: ${Math.floor(dispAtk)}</div><div class="dict-desc">${unitObj.desc}</div>`;
     card.appendChild(cvs); card.appendChild(info);
     return card;
 }
@@ -616,7 +639,7 @@ class BattleBase {
         ctx.fillStyle = this.team === TEAMS.PLAYER ? '#00ff00' : '#ff0000';
         ctx.fillRect(this.x - 44, this.y - this.height - 44, 88 * ratio, 8);
     }
-    damage(amount) { this.hp -= amount; }
+    damage(amount, attacker = null) { this.hp -= amount; }
 }
 
 class BattleUnit {
@@ -638,7 +661,8 @@ class BattleUnit {
         }
         this.hp = this.maxHp; this.range = src.range; this.maxCd = src.cd; this.cd = 0;
         this.width = src.width; this.height = src.height; this.reward = src.reward || 0;
-        this.drawFunc = src.draw; this.color = src.color || '#fff'; this.type = src.type || 'normal';
+        this.drawFunc = src.draw; this.color = src.color || '#fff'; 
+        this.trait = src.trait || 'white'; this.areaAttack = src.areaAttack || false;
         this.x = team === TEAMS.PLAYER ? playerBase.x + 20 : enemyBase.x - 20;
         this.y = canvas.height - 100;
         this.state = 'walk'; this.animTimer = 0; 
@@ -669,19 +693,32 @@ class BattleUnit {
                 if (this.typeId === 'god') {
                     activeLaserVisual = 15;
                     createParticles(canvas.width/2, canvas.height-120, '#ffcc00', 30);
-                    activeUnits.forEach(u => { if (u.team === TEAMS.PLAYER) u.damage(this.atk); });
+                    activeUnits.forEach(u => { if (u.team === TEAMS.PLAYER) u.damage(this.atk, this); });
                 } else {
-                    target.damage(this.atk);
+                    let targetsToHit = this.areaAttack ? this.searchTargets() : [target];
+                    targetsToHit.forEach(t => {
+                        let baseAtk = this.atk;
+                        // バトルネコは赤い敵に攻撃力2倍
+                        if (this.typeId === 'axe' && t.trait === 'red') {
+                            baseAtk *= 2;
+                        }
+                        t.damage(baseAtk, this);
+                        createParticles(t.x, t.y - t.height/2, this.team === TEAMS.PLAYER ? '#ffffff' : '#ff3333', 6);
+                    });
                 }
-                createParticles(target.x, target.y - target.height/2, this.team === TEAMS.PLAYER ? '#ffffff' : '#ff3333', 6);
             }
         } else {
             this.state = 'walk'; this.x += this.speed;
             if (this.cd > 0) this.cd--;
         }
     }
-    damage(amount) {
-        this.hp -= amount;
+    damage(amount, attacker = null) {
+        let dmg = amount;
+        // バトルネコは赤い敵から受けるダメージ0.5倍
+        if (this.typeId === 'axe' && attacker && attacker.trait === 'red') {
+            dmg *= 0.5;
+        }
+        this.hp -= dmg;
         if (Math.random() < 0.18 && this.hp > 0 && this.typeId !== 'god') { this.state = 'kb'; this.animTimer = 15; }
     }
     searchTarget() {
@@ -698,6 +735,21 @@ class BattleUnit {
             }
         });
         return closest;
+    }
+    searchTargets() {
+        let targets = [];
+        const opposingBase = this.team === TEAMS.PLAYER ? enemyBase : playerBase;
+        if (Math.abs(this.x - opposingBase.x) < this.range + opposingBase.width/2) targets.push(opposingBase);
+        activeUnits.forEach(u => {
+            if (u.team !== this.team && u.hp > 0) {
+                let dist = Math.abs(this.x - u.x);
+                let isAhead = this.team === TEAMS.PLAYER ? (u.x > this.x) : (u.x < this.x);
+                if (isAhead && dist < this.range + u.width/2) {
+                    targets.push(u);
+                }
+            }
+        });
+        return targets;
     }
     draw() {
         ctx.save(); ctx.translate(this.x, this.y);
@@ -724,11 +776,15 @@ function dGross(ctx, w, h) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'
 function dCow(ctx, w, h) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.fillRect(-w/2, -h, w, h-10); ctx.strokeRect(-w/2, -h, w, h-10); ctx.fillRect(-w/2+4, -10, 5, 10); ctx.fillRect(w/2-9, -10, 5, 10); ctx.fillStyle = '#333'; ctx.fillRect(-8, -h+10, 6, 8); ctx.fillRect(4, -h+18, 8, 6); }
 function dBird(ctx, w, h) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h+15, w/2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffaa00'; ctx.beginPath(); ctx.moveTo(w/2, -h+15); ctx.lineTo(w/2+10, -h+18); ctx.lineTo(w/2, -h+21); ctx.fill(); ctx.fillStyle = '#eee'; ctx.fillRect(-w, -h+10, w, 10); }
 function dTitan(ctx, w, h) { ctx.fillStyle = '#dddddd'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.fillRect(-w/2, -h, w, h); ctx.strokeRect(-w/2, -h, w, h); ctx.strokeStyle = '#ff0000'; ctx.beginPath(); ctx.moveTo(-w/4, -h+15); ctx.lineTo(-w/4+10, -h+25); ctx.stroke(); }
+function dCrazed(ctx, w, h, col) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h/2, w/2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-w/2, -h+5); ctx.lineTo(-w/3, -h-5); ctx.lineTo(-w/6, -h/2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(w/2, -h+5); ctx.lineTo(w/3, -h-5); ctx.lineTo(w/6, -h/2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(-5, -h/2-2, 3, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(5, -h/2-2, 3, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-5, -h/2-2, 1, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(5, -h/2-2, 1, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(-4, -h/2+6); ctx.lineTo(4, -h/2+6); ctx.stroke(); }
+
 function eDoge(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h/2, w/2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillRect(-w/2-2, -h+8, 6, 12); ctx.fillStyle = '#000'; ctx.fillRect(-6, -h/2-2, 3, 3); }
 function eSnache(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, -h/2, w/2, h/2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-8, -h/2-2, 4, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-9, -h/2-2, 2, 0, Math.PI*2); ctx.fill(); }
+function ePigge(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, -h/2, w/2, h/2 - 5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff6666'; ctx.beginPath(); ctx.ellipse(-w/2, -h/2, 6, 8, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.fillRect(-w/2-2, -h/2-2, 2, 4); ctx.fillRect(-w/2+2, -h/2-2, 2, 4); ctx.fillStyle = '#000'; ctx.fillRect(-5, -h/2-6, 3, 3); ctx.fillStyle = col; ctx.fillRect(-10, -5, 6, 5); ctx.fillRect(10, -5, 6, 5); ctx.strokeRect(-10, -5, 6, 5); ctx.strokeRect(10, -5, 6, 5); }
 function eBaabaa(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#999'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-10, -h/2, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(10, -h/2, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -h+10, 14, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.fillRect(-4, -h/2, 2, 4); ctx.fillRect(2, -h/2, 2, 4); }
 function eGory(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.fillRect(-w/2, -h, w, h); ctx.strokeRect(-w/2, -h, w, h); ctx.fillStyle = '#222'; ctx.fillRect(-w/2-8, -h+20, 8, h-20); ctx.fillStyle = '#888'; ctx.fillRect(-w/4, -h+8, w/2, 15); }
 function eGod(ctx, w, h, col) { ctx.fillStyle = '#fff5cc'; ctx.strokeStyle = '#d4a000'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-w/2, 0); ctx.lineTo(0, -h); ctx.lineTo(w/2, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, -h+30, w/3, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-20, -h+40); ctx.lineTo(0, -h+90); ctx.lineTo(20, -h+40); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-15, -h+35); ctx.lineTo(-5, -h+38); ctx.stroke(); ctx.beginPath(); ctx.moveTo(15, -h+35); ctx.lineTo(5, -h+38); ctx.stroke(); }
+function eCrazedBoss(ctx, w, h, col) { ctx.save(); ctx.scale(1.3, 1.3); dCrazed(ctx, w, h, col); ctx.strokeStyle = '#9900ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -h/2, w/2 + 5, 0, Math.PI*2); ctx.stroke(); ctx.restore(); }
 
 function createParticles(x, y, color, count=5) {
     for(let i=0; i<count; i++) activeParticles.push({ x: x, y: y, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5 - 2, life: 25, maxLife: 25, color: color });
@@ -736,8 +792,10 @@ function createParticles(x, y, color, count=5) {
 
 function startBattle(stageData) {
     if (SAVED_STATE.equippedUnits.length === 0) { alert("Please equip at least 1 unit in the Equipment Tab."); return; }
-    GAME_STATE.activeStage = stageData; GAME_STATE.money = 0; GAME_STATE.walletLevel = 1;
-    GAME_STATE.maxMoney = 150; // 修正: 初期上限150
+    GAME_STATE.activeStage = stageData; 
+    GAME_STATE.money = 500; // 最初から500円
+    GAME_STATE.walletLevel = 1;
+    GAME_STATE.maxMoney = 500; // 最初の上限も500円
     GAME_STATE.laserCharge = 0; GAME_STATE.frame = 0; GAME_STATE.isOver = false; GAME_STATE.speedUp = false;
     
     // 拠点強化レベルの反映
@@ -813,9 +871,12 @@ function enemyAI() {
         if (stg.id === 'c4' && !activeUnits.some(u => u.typeId === 'god') && enemyBase.hp < stg.baseHp * 0.95) {
             activeUnits.push(new BattleUnit('god', TEAMS.ENEMY, stg.multiplier)); return;
         }
+        if (stg.id === 'sp1' && !activeUnits.some(u => u.typeId === 'crazed_boss') && enemyBase.hp < stg.baseHp * 0.98) {
+            activeUnits.push(new BattleUnit('crazed_boss', TEAMS.ENEMY, stg.multiplier)); return;
+        }
         const ePool = stg.enemies;
         const randomEnemyId = ePool[Math.floor(Math.random() * ePool.length)];
-        if (randomEnemyId !== 'god') activeUnits.push(new BattleUnit(randomEnemyId, TEAMS.ENEMY, stg.multiplier));
+        if (randomEnemyId !== 'god' && randomEnemyId !== 'crazed_boss') activeUnits.push(new BattleUnit(randomEnemyId, TEAMS.ENEMY, stg.multiplier));
     }
 }
 
@@ -896,33 +957,74 @@ function updateBattleUI() {
 function endGame(isVictory) {
     GAME_STATE.isOver = true; if (animationFrameId) cancelAnimationFrame(animationFrameId);
     ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = 'bold 48px sans-serif'; ctx.textAlign = 'center';
+    ctx.textAlign = 'center';
     
     if (isVictory) {
+        ctx.font = 'bold 48px sans-serif';
         ctx.fillStyle = '#ffcc00'; ctx.fillText('VICTORY !!', canvas.width/2, canvas.height/2 - 40);
         const stg = GAME_STATE.activeStage;
         if (!SAVED_STATE.clearedStages.includes(stg.id)) SAVED_STATE.clearedStages.push(stg.id);
+        
         const earnedXp = Math.floor(1000 * stg.multiplier);
         SAVED_STATE.xp += earnedXp; let resultText = `Earned ${earnedXp} XP !`;
         if (Math.random() < 0.3) { SAVED_STATE.tickets += 1; resultText += " & 1 Gacha Ticket !"; }
         ctx.font = '24px sans-serif'; ctx.fillStyle = '#00ffff'; ctx.fillText(resultText, canvas.width/2, canvas.height/2);
         
-        if (Math.random() < 0.35) {
+        // 狂乱ドロップ処理
+        if (stg.id === 'sp1' && !SAVED_STATE.unlockedUnits.includes('crazed_cat')) {
+            SAVED_STATE.unlockedUnits.push('crazed_cat');
+            ctx.fillStyle = '#ff00ff'; ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('激レアキャラ「狂乱のネコ」をドロップしました！', canvas.width/2, canvas.height/2 + 70);
+            ctx.font = '24px sans-serif';
+        }
+
+        // お宝排出率を0.8に上昇
+        if (Math.random() < 0.80) {
             const currentQ = SAVED_STATE.treasures[stg.id] || 0;
             if (currentQ < 3) {
                 const newQ = currentQ + 1; SAVED_STATE.treasures[stg.id] = newQ;
                 const qName = newQ === 1 ? 'Bronze' : (newQ === 2 ? 'Silver' : 'Gold');
                 ctx.fillStyle = '#ffcc00'; ctx.fillText(`Found Treasure: ${qName} [${stg.rewardName}] !`, canvas.width/2, canvas.height/2 + 40);
             }
-        } else { ctx.fillStyle = '#aaa'; ctx.fillText('No treasure found this time.', canvas.width/2, canvas.height/2 + 40); }
+        } else { 
+            if (stg.id !== 'sp1') { // sp1はお宝設定がないため表示しない
+                ctx.fillStyle = '#aaa'; ctx.fillText('No treasure found this time.', canvas.width/2, canvas.height/2 + 40); 
+            }
+        }
     } else {
-        ctx.fillStyle = '#ff3333'; ctx.fillText('GAME OVER...', canvas.width/2, canvas.height/2);
+        ctx.font = 'bold 48px sans-serif';
+        ctx.fillStyle = '#ff3333'; ctx.fillText('GAME OVER...', canvas.width/2, canvas.height/2 - 30);
+        
+        // 敗北時のアドバイス表示
+        ctx.font = '16px sans-serif'; ctx.fillStyle = '#ffff00';
+        let adviceText = GAME_STATE.activeStage.advice || 'キャラや施設を強化して再挑戦しよう！';
+        
+        let words = adviceText.split('');
+        let line = '';
+        let lines = [];
+        for(let n = 0; n < words.length; n++) {
+            let testLine = line + words[n];
+            let metrics = ctx.measureText(testLine);
+            if(metrics.width > canvas.width - 40 && n > 0) {
+                lines.push(line);
+                line = words[n];
+            } else {
+                line = testLine;
+            }
+        }
+        lines.push(line);
+        
+        let y = canvas.height/2 + 10;
+        lines.forEach(l => {
+            ctx.fillText(l, canvas.width/2, y);
+            y += 24;
+        });
     }
     saveData();
     setTimeout(() => {
         document.getElementById('tab-btn-battle').disabled = true;
         renderStageSelect(); renderTreasures(); renderLevelUp(); renderGacha(); renderDictionary(); renderMissions(); switchTab('stages');
-    }, 4000);
+    }, isVictory ? 4000 : 5000);
 }
 
 window.onload = initGame;
