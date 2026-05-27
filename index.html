@@ -227,8 +227,8 @@ const CHAPTERS = {
         stages: [
             { id: 'j1', name: 'Nagasaki', baseHp: 1200, enemies: ['doge', 'snache'], spawnInterval: 140, multiplier: 1.0, rewardName: 'Castella', advice: '【アドバイス】まずは働きネコのレベルを少し上げてから、ネコをたくさん生産しましょう。' },
             { id: 'j2', name: 'Fukuoka',  baseHp: 2000, enemies: ['doge', 'snache', 'baabaa'], spawnInterval: 120, multiplier: 1.2, rewardName: 'Mentaiko', advice: '【アドバイス】敵が多くなってきました。タンクネコを盾にして、後ろからネコで攻撃しましょう。' },
-            { id: 'j3', name: 'Kyoto',    baseHp: 4000, enemies: ['snache', 'baabaa', 'gory', 'pigge'], spawnInterval: 100, multiplier: 1.5, rewardName: 'Yatsuhashi', advice: '【アドバイス】赤い敵の「ブタヤロウ」にはバトルネコが非常に有効です！' },
-            { id: 'j4', name: 'Tokyo',    baseHp: 8000, enemies: ['doge', 'baabaa', 'gory', 'pigge'], spawnInterval: 80,  multiplier: 2.0, rewardName: 'Ningyo-yaki', advice: '【アドバイス】ゴリラは攻撃力と突破力が高いです。壁キャラをしっかり出し、キモネコなどの遠距離キャラで倒しましょう。' }
+            { id: 'j3', name: 'Kyoto',    baseHp: 4000, enemies: ['snache', 'baabaa', 'gory', 'pigge'], spawnInterval: 100, multiplier: 1.5, rewardName: 'Yatsuhashi', advice: '【アドバイス】赤い敵の「Pigge」にはバトルネコが非常に有効です！' },
+            { id: 'j4', name: 'Tokyo',    baseHp: 8000, enemies: ['doge', 'baabaa', 'gory', 'pigge'], spawnInterval: 80,  multiplier: 2.0, rewardName: 'Ningyo-yaki', advice: '【アドバイス】ゴリラは攻撃力と突破力が高いです。壁キャラをしっかり出し、遠距離キャラで倒しましょう。' }
         ]
     },
     future: {
@@ -244,15 +244,15 @@ const CHAPTERS = {
         title: "Chapter 3: Cosmos",
         stages: [
             { id: 'c1', name: 'Mars',      baseHp: 90000,  enemies: ['alien_d', 'star_b'], spawnInterval: 110, multiplier: 1.0, rewardName: 'Red Dust', advice: '【アドバイス】スターエイリアンは超ステータスです。お宝の効果（未来編まで）をしっかり集めて挑みましょう。' },
-            { id: 'c2', name: 'Jupiter',   baseHp: 140000, enemies: ['cyber_s', 'star_b', 'star_g'], spawnInterval: 90, multiplier: 1.4, rewardName: 'Gas Crystal', advice: '【アドバイス】星のゴリラは凶悪です。ネコダラボッチなどの体力・攻撃力が高いキャラをぶつけましょう。' },
-            { id: 'c3', name: 'Black Hole',baseHp: 200000, enemies: ['alien_g', 'star_b', 'star_g'], spawnInterval: 80, multiplier: 1.8, rewardName: 'Dark Matter', advice: '【アドバイス】敵の波状攻撃が来ます。生産ラインを止めず、壁キャラとアタッカーをバランス良く出しましょう。' },
-            { id: 'c4', name: 'Big Bang',  baseHp: 400000, enemies: ['star_b', 'star_g', 'god'], spawnInterval: 120, multiplier: 2.5, rewardName: 'Genesis Relic', advice: '【アドバイス】創造主GODは超広範囲の即死級攻撃を放ちます。攻撃後の隙を突いて一気にダメージを与えましょう！' }
+            { id: 'c2', name: 'Jupiter',   baseHp: 140000, enemies: ['cyber_s', 'star_b', 'star_g'], spawnInterval: 90, multiplier: 1.4, rewardName: 'Gas Crystal', advice: '【アドバイス】スターエイリアンのゴリラは恐ろしい突破力です。壁キャラを2〜3種類入れて防ぎましょう。' },
+            { id: 'c3', name: 'Black Hole',baseHp: 200000, enemies: ['alien_g', 'star_b', 'star_g'], spawnInterval: 80, multiplier: 1.8, rewardName: 'Dark Matter', advice: '【アドバイス】敵の波状攻撃に耐えきれない場合は、拠点強化で「お城 体力上限」を上げてみましょう。' },
+            { id: 'c4', name: 'Big Bang',  baseHp: 400000, enemies: ['star_b', 'star_g', 'god'], spawnInterval: 120, multiplier: 2.5, rewardName: 'Genesis Relic', advice: '【アドバイス】GODのメテオは全画面攻撃です。撃たれた直後に素早くキャラを再生産して前線を立て直してください！' }
         ]
     },
     special: {
         title: "Event: Special",
         stages: [
-            { id: 'sp1', name: '狂乱のネコ降臨 (極ムズ)', baseHp: 500000, enemies: ['doge', 'snache', 'pigge', 'gory', 'crazed_boss'], spawnInterval: 40, multiplier: 2.0, rewardName: 'Crazed Soul', advice: '【アドバイス】狂乱のネコは圧倒的な突破力と範囲攻撃を持ちます！安価な壁キャラ（ネコ、タンクネコ）を絶え間なく生産し続け、遠距離からキモネコなどでダメージを与えましょう。' }
+            { id: 'sp1', name: '狂乱のネコ降臨 (極ムズ)', baseHp: 500000, enemies: ['crazed_boss', 'gory', 'snache'], spawnInterval: 150, multiplier: 3.0, rewardName: 'Crazed Cat', advice: '【アドバイス】狂乱のネコは超強敵です。壁を絶やさず、遠距離から確実にダメージを与えましょう！' }
         ]
     }
 };
@@ -303,7 +303,7 @@ let GAME_STATE = {
     activeStage: null,
     money: 0,
     walletLevel: 1,
-    maxMoney: 500, // 最初から500円に
+    maxMoney: 500,
     moneyRate: 0.25,
     laserCharge: 0,
     laserMax: 900,
@@ -354,7 +354,6 @@ function renderStageSelect() {
     const container = document.getElementById('stage-list-container');
     container.innerHTML = '';
     const chInfo = CHAPTERS[GAME_STATE.currentChapter];
-    
     chInfo.stages.forEach((stg, index) => {
         const card = document.createElement('div');
         card.className = 'stage-card';
@@ -412,7 +411,6 @@ function renderLevelUp() {
     document.getElementById('xp-display').innerText = `XP: ${SAVED_STATE.xp}`;
     const list = document.getElementById('levelup-list');
     list.innerHTML = '';
-    
     SAVED_STATE.unlockedUnits.forEach(uid => {
         const u = ALL_PLAYER_UNITS[uid];
         const lv = SAVED_STATE.unitLevels[uid] || 1;
@@ -456,12 +454,8 @@ function upgradeUnit(uid) {
     const lv = SAVED_STATE.unitLevels[uid] || 1;
     const cost = lv * 500;
     if (SAVED_STATE.xp >= cost) {
-        SAVED_STATE.xp -= cost;
-        SAVED_STATE.unitLevels[uid] = lv + 1;
-        saveData();
-        renderLevelUp();
-        renderDictionary();
-        renderMissions();
+        SAVED_STATE.xp -= cost; SAVED_STATE.unitLevels[uid] = lv + 1;
+        saveData(); renderLevelUp(); renderDictionary(); renderMissions();
     } else { alert("Not enough XP!"); }
 }
 
@@ -469,25 +463,19 @@ function upgradeBase(type) {
     const lv = SAVED_STATE.baseLevels[type] || 1;
     const cost = lv * 500;
     if (SAVED_STATE.xp >= cost) {
-        SAVED_STATE.xp -= cost;
-        SAVED_STATE.baseLevels[type] = lv + 1;
-        saveData();
-        renderLevelUp();
-        renderMissions();
+        SAVED_STATE.xp -= cost; SAVED_STATE.baseLevels[type] = lv + 1;
+        saveData(); renderLevelUp(); renderMissions();
     } else { alert("Not enough XP!"); }
 }
 
-function renderGacha() {
-    document.getElementById('ticket-display').innerText = `Tickets: ${SAVED_STATE.tickets}`;
-}
+function renderGacha() { document.getElementById('ticket-display').innerText = `Tickets: ${SAVED_STATE.tickets}`; }
 
 function rollGacha() {
     if (SAVED_STATE.tickets < 1) { alert("Not enough Tickets! (Clear stages to get them)"); return; }
     SAVED_STATE.tickets--;
-    const lockedUnits = Object.keys(ALL_PLAYER_UNITS).filter(u => !SAVED_STATE.unlockedUnits.includes(u) && u !== 'crazed_cat');
+    const lockedUnits = Object.keys(ALL_PLAYER_UNITS).filter(u => !SAVED_STATE.unlockedUnits.includes(u) && u !== 'crazed_cat'); // 狂乱はガチャから出ない
     if (lockedUnits.length === 0 || Math.random() < 0.5) {
-        const bonusXp = 5000;
-        SAVED_STATE.xp += bonusXp;
+        const bonusXp = 5000; SAVED_STATE.xp += bonusXp;
         alert(`ガチャ結果：かぶり！\n還元ボーナスとして ${bonusXp} XP を獲得しました！`);
     } else {
         const getUnitId = lockedUnits[Math.floor(Math.random() * lockedUnits.length)];
@@ -499,9 +487,7 @@ function rollGacha() {
 
 function playWelcomeSlot() {
     if (SAVED_STATE.welcomeSlotPlayed) { alert("既にスロットは回しています！"); return; }
-    SAVED_STATE.welcomeSlotPlayed = true;
-    SAVED_STATE.tickets += 10;
-    SAVED_STATE.xp += 100000;
+    SAVED_STATE.welcomeSlotPlayed = true; SAVED_STATE.tickets += 10; SAVED_STATE.xp += 100000;
     saveData();
     alert("🎰 7 7 7 大当たり！！ 🎰\nガチャチケット10枚と 100,000 XPを獲得しました！");
     renderGacha(); renderLevelUp(); renderSlot(); renderMissions();
@@ -536,9 +522,7 @@ function claimMission(id) {
     if (SAVED_STATE.claimedMissions.includes(id)) return;
     const m = MISSIONS.find(x => x.id === id);
     if (m && m.condition()) {
-        m.claim();
-        SAVED_STATE.claimedMissions.push(id);
-        saveData();
+        m.claim(); SAVED_STATE.claimedMissions.push(id); saveData();
         alert(`ミッション達成！\n報酬: ${m.rewardText} を獲得しました！`);
         renderMissions(); renderLevelUp(); renderGacha();
     }
@@ -572,19 +556,7 @@ function createDictionaryCard(unitObj, dispHp, dispAtk, color) {
     unitObj.draw(ctxCvs, unitObj.width, unitObj.height, color);
     const info = document.createElement('div');
     info.className = 'dict-info';
-    
-    // エイリアン、赤い敵、白い敵、範囲攻撃などの区分表示
-    let traitHtml = '';
-    if (unitObj.trait) {
-        let tColor = unitObj.trait === 'red' ? '#ff3333' : unitObj.trait === 'alien' ? '#33ccff' : unitObj.trait === 'star' ? '#cc33ff' : '#aaaaaa';
-        let tName = unitObj.trait === 'red' ? '赤い敵' : unitObj.trait === 'alien' ? 'エイリアン' : unitObj.trait === 'star' ? 'スターエイリアン' : unitObj.trait === 'white' ? '白い敵' : unitObj.trait;
-        if (unitObj.team !== TEAMS.PLAYER && unitObj.trait !== 'god') {
-           traitHtml = `<span style="background:${tColor}; color:#000; padding:2px 4px; border-radius:3px; font-size:10px; font-weight:bold;">${tName}</span> `;
-        }
-    }
-    let areaHtml = unitObj.areaAttack ? '<span style="background:#ff9900; color:#000; padding:2px 4px; border-radius:3px; font-size:10px; font-weight:bold;">範囲攻撃</span>' : '<span style="background:#aaa; color:#000; padding:2px 4px; border-radius:3px; font-size:10px; font-weight:bold;">単体攻撃</span>';
-
-    info.innerHTML = `<strong>${unitObj.name}</strong> <div style="margin: 4px 0;">${traitHtml}${areaHtml}</div><div class="dict-stats">体力: ${Math.floor(dispHp)} / 攻撃力: ${Math.floor(dispAtk)}</div><div class="dict-desc">${unitObj.desc}</div>`;
+    info.innerHTML = `<strong>${unitObj.name}</strong><div class="dict-stats">体力: ${Math.floor(dispHp)} / 攻撃力: ${Math.floor(dispAtk)}</div><div class="dict-desc">${unitObj.desc}</div>`;
     card.appendChild(cvs); card.appendChild(info);
     return card;
 }
@@ -626,6 +598,7 @@ class BattleBase {
         this.y = canvas.height - 100;
         this.width = 70;
         this.height = 140;
+        this.trait = 'base';
     }
     draw() {
         ctx.fillStyle = this.team === TEAMS.PLAYER ? '#3a7bd5' : '#cb2d3e';
@@ -663,11 +636,31 @@ class BattleUnit {
         this.width = src.width; this.height = src.height; this.reward = src.reward || 0;
         this.drawFunc = src.draw; this.color = src.color || '#fff'; 
         this.trait = src.trait || 'white'; this.areaAttack = src.areaAttack || false;
+        
         this.x = team === TEAMS.PLAYER ? playerBase.x + 20 : enemyBase.x - 20;
         this.y = canvas.height - 100;
         this.state = 'walk'; this.animTimer = 0; 
-        this.postAttackTimer = 0; // 硬直用タイマー
+        this.postAttackTimer = 0;
     }
+    
+    searchTargets() {
+        const opposingBase = this.team === TEAMS.PLAYER ? enemyBase : playerBase;
+        let targets = [];
+        if (Math.abs(this.x - opposingBase.x) < this.range + opposingBase.width/2) {
+            targets.push(opposingBase);
+        }
+        activeUnits.forEach(u => {
+            if (u.team !== this.team && u.hp > 0) {
+                let dist = Math.abs(this.x - u.x);
+                let isAhead = this.team === TEAMS.PLAYER ? (u.x > this.x) : (u.x < this.x);
+                if (isAhead && dist < this.range + u.width/2) {
+                    targets.push(u);
+                }
+            }
+        });
+        return targets;
+    }
+
     update() {
         if (this.state === 'kb') {
             this.x -= (this.team === TEAMS.PLAYER ? 2.5 : -2.5);
@@ -675,21 +668,23 @@ class BattleUnit {
             if (this.animTimer <= 0) { this.state = 'walk'; this.postAttackTimer = 0; }
             return;
         }
-        // 硬直中は移動と攻撃判断をスキップ
         if (this.postAttackTimer > 0) {
             this.postAttackTimer--;
             if (this.cd > 0) this.cd--;
             return;
         }
 
-        let target = this.searchTarget();
+        let targets = this.searchTargets();
+        let target = targets.length > 0 ? targets[0] : null;
+
         if (target) {
             this.state = 'attack';
             if (this.cd > 0) { this.cd--; } 
             else {
                 this.cd = this.maxCd;
                 this.animTimer = 12; 
-                this.postAttackTimer = 12; // 攻撃後 12フレーム(約0.2秒) の硬直
+                this.postAttackTimer = 12; 
+                
                 if (this.typeId === 'god') {
                     activeLaserVisual = 15;
                     createParticles(canvas.width/2, canvas.height-120, '#ffcc00', 30);
@@ -719,37 +714,9 @@ class BattleUnit {
             dmg *= 0.5;
         }
         this.hp -= dmg;
-        if (Math.random() < 0.18 && this.hp > 0 && this.typeId !== 'god') { this.state = 'kb'; this.animTimer = 15; }
-    }
-    searchTarget() {
-        const opposingBase = this.team === TEAMS.PLAYER ? enemyBase : playerBase;
-        if (Math.abs(this.x - opposingBase.x) < this.range + opposingBase.width/2) return opposingBase;
-        let closest = null; let minDist = Infinity;
-        activeUnits.forEach(u => {
-            if (u.team !== this.team && u.hp > 0) {
-                let dist = Math.abs(this.x - u.x);
-                let isAhead = this.team === TEAMS.PLAYER ? (u.x > this.x) : (u.x < this.x);
-                if (isAhead && dist < this.range + u.width/2) {
-                    if (dist < minDist) { minDist = dist; closest = u; }
-                }
-            }
-        });
-        return closest;
-    }
-    searchTargets() {
-        let targets = [];
-        const opposingBase = this.team === TEAMS.PLAYER ? enemyBase : playerBase;
-        if (Math.abs(this.x - opposingBase.x) < this.range + opposingBase.width/2) targets.push(opposingBase);
-        activeUnits.forEach(u => {
-            if (u.team !== this.team && u.hp > 0) {
-                let dist = Math.abs(this.x - u.x);
-                let isAhead = this.team === TEAMS.PLAYER ? (u.x > this.x) : (u.x < this.x);
-                if (isAhead && dist < this.range + u.width/2) {
-                    targets.push(u);
-                }
-            }
-        });
-        return targets;
+        if (Math.random() < 0.18 && this.hp > 0 && this.typeId !== 'god' && this.typeId !== 'crazed_boss') { 
+            this.state = 'kb'; this.animTimer = 15; 
+        }
     }
     draw() {
         ctx.save(); ctx.translate(this.x, this.y);
@@ -776,15 +743,14 @@ function dGross(ctx, w, h) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'
 function dCow(ctx, w, h) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.fillRect(-w/2, -h, w, h-10); ctx.strokeRect(-w/2, -h, w, h-10); ctx.fillRect(-w/2+4, -10, 5, 10); ctx.fillRect(w/2-9, -10, 5, 10); ctx.fillStyle = '#333'; ctx.fillRect(-8, -h+10, 6, 8); ctx.fillRect(4, -h+18, 8, 6); }
 function dBird(ctx, w, h) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h+15, w/2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffaa00'; ctx.beginPath(); ctx.moveTo(w/2, -h+15); ctx.lineTo(w/2+10, -h+18); ctx.lineTo(w/2, -h+21); ctx.fill(); ctx.fillStyle = '#eee'; ctx.fillRect(-w, -h+10, w, 10); }
 function dTitan(ctx, w, h) { ctx.fillStyle = '#dddddd'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.fillRect(-w/2, -h, w, h); ctx.strokeRect(-w/2, -h, w, h); ctx.strokeStyle = '#ff0000'; ctx.beginPath(); ctx.moveTo(-w/4, -h+15); ctx.lineTo(-w/4+10, -h+25); ctx.stroke(); }
-function dCrazed(ctx, w, h, col) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h/2, w/2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-w/2, -h+5); ctx.lineTo(-w/3, -h-5); ctx.lineTo(-w/6, -h/2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(w/2, -h+5); ctx.lineTo(w/3, -h-5); ctx.lineTo(w/6, -h/2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(-5, -h/2-2, 3, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(5, -h/2-2, 3, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-5, -h/2-2, 1, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(5, -h/2-2, 1, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(-4, -h/2+6); ctx.lineTo(4, -h/2+6); ctx.stroke(); }
-
+function dCrazed(ctx, w, h) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h/2, w/2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-w/2, -h+5); ctx.lineTo(-w/3, -h-5); ctx.lineTo(-w/6, -h/2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(w/2, -h+5); ctx.lineTo(w/3, -h-5); ctx.lineTo(w/6, -h/2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(-6, -h/2-2, 3, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-5, -h/2-2, 1, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(6, -h/2-2, 3, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(5, -h/2-2, 1, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(-4, -h/2+6); ctx.lineTo(4, -h/2+6); ctx.stroke(); }
 function eDoge(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h/2, w/2, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillRect(-w/2-2, -h+8, 6, 12); ctx.fillStyle = '#000'; ctx.fillRect(-6, -h/2-2, 3, 3); }
 function eSnache(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, -h/2, w/2, h/2, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-8, -h/2-2, 4, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-9, -h/2-2, 2, 0, Math.PI*2); ctx.fill(); }
-function ePigge(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, -h/2, w/2, h/2 - 5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff6666'; ctx.beginPath(); ctx.ellipse(-w/2, -h/2, 6, 8, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.fillRect(-w/2-2, -h/2-2, 2, 4); ctx.fillRect(-w/2+2, -h/2-2, 2, 4); ctx.fillStyle = '#000'; ctx.fillRect(-5, -h/2-6, 3, 3); ctx.fillStyle = col; ctx.fillRect(-10, -5, 6, 5); ctx.fillRect(10, -5, 6, 5); ctx.strokeRect(-10, -5, 6, 5); ctx.strokeRect(10, -5, 6, 5); }
+function ePigge(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, -h/2, w/2, h/2 - 5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffcccc'; ctx.beginPath(); ctx.ellipse(-w/2, -h/2 + 2, 8, 12, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w/4, -h + 10); ctx.lineTo(0, -h + 2); ctx.lineTo(w/4, -h + 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(-w/4, -h/2 - 2, 2, 0, Math.PI*2); ctx.fill(); }
 function eBaabaa(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#999'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-10, -h/2, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(10, -h/2, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -h+10, 14, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.fillRect(-4, -h/2, 2, 4); ctx.fillRect(2, -h/2, 2, 4); }
 function eGory(ctx, w, h, col) { ctx.fillStyle = col; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.fillRect(-w/2, -h, w, h); ctx.strokeRect(-w/2, -h, w, h); ctx.fillStyle = '#222'; ctx.fillRect(-w/2-8, -h+20, 8, h-20); ctx.fillStyle = '#888'; ctx.fillRect(-w/4, -h+8, w/2, 15); }
 function eGod(ctx, w, h, col) { ctx.fillStyle = '#fff5cc'; ctx.strokeStyle = '#d4a000'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-w/2, 0); ctx.lineTo(0, -h); ctx.lineTo(w/2, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, -h+30, w/3, 0, Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-20, -h+40); ctx.lineTo(0, -h+90); ctx.lineTo(20, -h+40); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-15, -h+35); ctx.lineTo(-5, -h+38); ctx.stroke(); ctx.beginPath(); ctx.moveTo(15, -h+35); ctx.lineTo(5, -h+38); ctx.stroke(); }
-function eCrazedBoss(ctx, w, h, col) { ctx.save(); ctx.scale(1.3, 1.3); dCrazed(ctx, w, h, col); ctx.strokeStyle = '#9900ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -h/2, w/2 + 5, 0, Math.PI*2); ctx.stroke(); ctx.restore(); }
+function eCrazedBoss(ctx, w, h, col) { ctx.save(); ctx.scale(1.5, 1.5); dCrazed(ctx, w, h); ctx.strokeStyle = '#9900ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -h/2, w/2 + 5, 0, Math.PI*2); ctx.stroke(); ctx.restore(); }
 
 function createParticles(x, y, color, count=5) {
     for(let i=0; i<count; i++) activeParticles.push({ x: x, y: y, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5 - 2, life: 25, maxLife: 25, color: color });
@@ -792,13 +758,10 @@ function createParticles(x, y, color, count=5) {
 
 function startBattle(stageData) {
     if (SAVED_STATE.equippedUnits.length === 0) { alert("Please equip at least 1 unit in the Equipment Tab."); return; }
-    GAME_STATE.activeStage = stageData; 
-    GAME_STATE.money = 500; // 最初から500円
-    GAME_STATE.walletLevel = 1;
-    GAME_STATE.maxMoney = 500; // 最初の上限も500円
+    GAME_STATE.activeStage = stageData; GAME_STATE.money = 0; GAME_STATE.walletLevel = 1;
+    GAME_STATE.maxMoney = 500;
     GAME_STATE.laserCharge = 0; GAME_STATE.frame = 0; GAME_STATE.isOver = false; GAME_STATE.speedUp = false;
     
-    // 拠点強化レベルの反映
     const mLv = SAVED_STATE.baseLevels.money || 1;
     GAME_STATE.moneyRate = (0.25 + (mLv - 1) * 0.05) * getBuffs().wallet;
     
@@ -852,10 +815,10 @@ function fireLaser() {
         GAME_STATE.laserCharge = 0; activeLaserVisual = 20; 
         
         const lLv = SAVED_STATE.baseLevels.laser || 1;
-        const dmg = 350 + (lLv - 1) * 100; // にゃんこ砲強化反映
+        const dmg = 350 + (lLv - 1) * 100;
 
         activeUnits.forEach(u => {
-            if (u.team === TEAMS.ENEMY) { u.damage(dmg); u.state = 'kb'; u.animTimer = 25; }
+            if (u.team === TEAMS.ENEMY) { u.damage(dmg, null); u.state = 'kb'; u.animTimer = 25; }
         });
     }
 }
@@ -871,7 +834,7 @@ function enemyAI() {
         if (stg.id === 'c4' && !activeUnits.some(u => u.typeId === 'god') && enemyBase.hp < stg.baseHp * 0.95) {
             activeUnits.push(new BattleUnit('god', TEAMS.ENEMY, stg.multiplier)); return;
         }
-        if (stg.id === 'sp1' && !activeUnits.some(u => u.typeId === 'crazed_boss') && enemyBase.hp < stg.baseHp * 0.98) {
+        if (stg.id === 'sp1' && !activeUnits.some(u => u.typeId === 'crazed_boss') && enemyBase.hp < stg.baseHp * 0.95) {
             activeUnits.push(new BattleUnit('crazed_boss', TEAMS.ENEMY, stg.multiplier)); return;
         }
         const ePool = stg.enemies;
@@ -905,12 +868,10 @@ function updateLogic() {
 function loop() {
     if (GAME_STATE.isOver) return;
     
-    // スピードアップ処理 (ロジックを複数回回す)
     let runs = GAME_STATE.speedUp ? 2 : 1;
     for (let step = 0; step < runs; step++) { updateLogic(); }
     if (GAME_STATE.isOver) return;
 
-    // 描画処理は1回
     ctx.fillStyle = '#87CEEB'; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#553311'; ctx.fillRect(0, canvas.height-100, canvas.width, 100);
     ctx.fillStyle = '#227722'; ctx.fillRect(0, canvas.height-100, canvas.width, 8);
@@ -964,30 +925,27 @@ function endGame(isVictory) {
         ctx.fillStyle = '#ffcc00'; ctx.fillText('VICTORY !!', canvas.width/2, canvas.height/2 - 40);
         const stg = GAME_STATE.activeStage;
         if (!SAVED_STATE.clearedStages.includes(stg.id)) SAVED_STATE.clearedStages.push(stg.id);
-        
         const earnedXp = Math.floor(1000 * stg.multiplier);
         SAVED_STATE.xp += earnedXp; let resultText = `Earned ${earnedXp} XP !`;
         if (Math.random() < 0.3) { SAVED_STATE.tickets += 1; resultText += " & 1 Gacha Ticket !"; }
         ctx.font = '24px sans-serif'; ctx.fillStyle = '#00ffff'; ctx.fillText(resultText, canvas.width/2, canvas.height/2);
         
-        // 狂乱ドロップ処理
         if (stg.id === 'sp1' && !SAVED_STATE.unlockedUnits.includes('crazed_cat')) {
             SAVED_STATE.unlockedUnits.push('crazed_cat');
-            ctx.fillStyle = '#ff00ff'; ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('激レアキャラ「狂乱のネコ」をドロップしました！', canvas.width/2, canvas.height/2 + 70);
-            ctx.font = '24px sans-serif';
+            ctx.fillStyle = '#ff00ff';
+            ctx.fillText('Unlocked [Crazed Cat] !!', canvas.width/2, canvas.height/2 + 70);
         }
 
-        // お宝排出率を0.8に上昇
-        if (Math.random() < 0.80) {
-            const currentQ = SAVED_STATE.treasures[stg.id] || 0;
-            if (currentQ < 3) {
-                const newQ = currentQ + 1; SAVED_STATE.treasures[stg.id] = newQ;
-                const qName = newQ === 1 ? 'Bronze' : (newQ === 2 ? 'Silver' : 'Gold');
-                ctx.fillStyle = '#ffcc00'; ctx.fillText(`Found Treasure: ${qName} [${stg.rewardName}] !`, canvas.width/2, canvas.height/2 + 40);
-            }
-        } else { 
-            if (stg.id !== 'sp1') { // sp1はお宝設定がないため表示しない
+        if (stg.id !== 'sp1') {
+            // お宝ドロップ判定 (80%の確率で新規獲得、または品質アップ)
+            if (Math.random() < 0.80) {
+                const currentQ = SAVED_STATE.treasures[stg.id] || 0;
+                if (currentQ < 3) {
+                    const newQ = currentQ + 1; SAVED_STATE.treasures[stg.id] = newQ;
+                    const qName = newQ === 1 ? 'Bronze' : (newQ === 2 ? 'Silver' : 'Gold');
+                    ctx.fillStyle = '#ffcc00'; ctx.fillText(`Found Treasure: ${qName} [${stg.rewardName}] !`, canvas.width/2, canvas.height/2 + 40);
+                }
+            } else { 
                 ctx.fillStyle = '#aaa'; ctx.fillText('No treasure found this time.', canvas.width/2, canvas.height/2 + 40); 
             }
         }
@@ -1024,7 +982,7 @@ function endGame(isVictory) {
     setTimeout(() => {
         document.getElementById('tab-btn-battle').disabled = true;
         renderStageSelect(); renderTreasures(); renderLevelUp(); renderGacha(); renderDictionary(); renderMissions(); switchTab('stages');
-    }, isVictory ? 4000 : 5000);
+    }, 4000);
 }
 
 window.onload = initGame;
